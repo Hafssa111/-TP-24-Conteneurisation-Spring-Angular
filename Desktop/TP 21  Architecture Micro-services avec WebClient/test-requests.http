@@ -1,0 +1,88 @@
+### Fichier de tests HTTP pour Postman/VS Code REST Client
+### TP 21 - Architecture Micro-services avec WebClient
+
+### 1. Créer un client
+POST http://localhost:8081/api/clients
+Content-Type: application/json
+
+{
+  "nom": "Salma",
+  "age": 22
+}
+
+###
+
+### 2. Lister tous les clients
+GET http://localhost:8081/api/clients
+
+###
+
+### 3. Créer une deuxième voiture
+POST http://localhost:8081/api/clients
+Content-Type: application/json
+
+{
+  "nom": "Ahmed",
+  "age": 30
+}
+
+###
+
+### 4. Créer une voiture liée au client 1
+POST http://localhost:8082/api/cars
+Content-Type: application/json
+
+{
+  "marque": "Toyota",
+  "modele": "Yaris",
+  "clientId": 1
+}
+
+###
+
+### 5. Créer une deuxième voiture liée au client 1
+POST http://localhost:8082/api/cars
+Content-Type: application/json
+
+{
+  "marque": "Renault",
+  "modele": "Clio",
+  "clientId": 1
+}
+
+###
+
+### 6. Créer une voiture liée au client 2
+POST http://localhost:8082/api/cars
+Content-Type: application/json
+
+{
+  "marque": "Peugeot",
+  "modele": "208",
+  "clientId": 2
+}
+
+###
+
+### 7. Lister toutes les voitures (avec enrichissement client)
+GET http://localhost:8082/api/cars
+
+###
+
+### 8. Lister les voitures du client 1 (avec enrichissement)
+GET http://localhost:8082/api/cars/byClient/1
+
+###
+
+### 9. Lister les voitures du client 2 (avec enrichissement)
+GET http://localhost:8082/api/cars/byClient/2
+
+###
+
+### 10. Test WebClient direct - récupérer client 1
+GET http://localhost:8082/api/test/client/1
+
+###
+
+### 11. Vérifier le dashboard Eureka
+GET http://localhost:8761
