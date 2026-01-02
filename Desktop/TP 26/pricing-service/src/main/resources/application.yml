@@ -1,0 +1,17 @@
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+  endpoint:
+    health:
+      show-details: "always"
+      probes:
+        enabled: true
+
+logging:
+  level:
+    com.example.pricingservice: DEBUG
